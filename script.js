@@ -14,7 +14,7 @@ function buildUrl({ latitude, longitude }) {
 }
 
 // Call the API
-async function loadWeather(coords) {
+async function loadWeather(coords, label) {
   try {
     const response = await fetch(buildUrl(coords));
     if (!response.ok) {
@@ -25,7 +25,7 @@ async function loadWeather(coords) {
 
     document.getElementById("temp").textContent =
       `${Math.round(data.current.temperature_2m)}°C`;
-    document.getElementById("city").textContent = data.timezone;
+    document.getElementById("city").textContent = label;
     document.getElementById("coords").textContent =
       `${data.latitude.toFixed(2)}, ${data.longitude.toFixed(2)}`;
   } catch (error) {
@@ -37,9 +37,27 @@ async function loadWeather(coords) {
 // Ask the browser for the user's location
 if (navigator.geolocation) {
   navigator.geolocation.getCurrentPosition(
-    (position) => loadWeather(position.coords),
-    () => loadWeather(FALLBACK)
+    async (position) => loadWeather(position.coords, await getPlaceName(position.coords)),
+    () => loadWeather(FALLBACK, "Default location")
   );
 } else {
-  loadWeather(FALLBACK);
+  loadWeather(FALLBACK, "Default location")
+}
+
+// Turn coordinates into a place name
+async function getPlaceName({ latitude, longitude }) {
+  const params = new URLSearchParams({ latitude, longitude, localityLanguage: "en" });
+  const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?${params}`;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Geocoding returned status ${response.status}`);
+    }
+    const data = await response.json();
+    return data.city || data.locality || "Your location";
+  } catch (error) {
+    console.error(error);
+    return "Your location";
+  }
 }
