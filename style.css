@@ -1,13 +1,83 @@
-/* Temporary base styles */
+/* 1. Variables: change a value here and it updates everywhere */
+:root {
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --glass: rgba(15, 23, 42, 0.6);
+  --border: rgba(255, 255, 255, 0.15);
+  --radius: 16px;
+  --gap: 16px;
+}
+
+/* 2. Reset browser defaults */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* 3. Page and background */
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  background-color: #0f172a;
-  color: white;
+  color: var(--text);
   min-height: 100vh;
+  background:
+    linear-gradient(rgba(2, 6, 23, 0.45), rgba(2, 6, 23, 0.7)),
+    url("noaa-99F4mC79j1I-unsplash.jpg") center / cover fixed,
+    #0f172a;
 }
+
+/* 4. Centre the app and stack its sections */
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+/* 5. Glass panels */
+.current-weather,
+.forecast,
+.detail-card,
+.forecast-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+}
+
+/* 6. Current weather */
+.current-weather {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.time { font-size: clamp(2.5rem, 10vw, 4.5rem); font-weight: 200; }
+.date, .coords, .description { color: var(--muted); }
+.location { text-align: right; }
+.city { font-size: 1.5rem; }
+.temperature-block { width: 100%; text-align: center; }
+.temp { font-size: 4rem; font-weight: 300; }
+.weather-icon { width: 100px; }
+[hidden] { display: none; }
+
+/* 7. Card grids */
+.details,
+.forecast-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--gap);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  margin-bottom: var(--gap);
+}
+
+/* 8. Footer */
+footer { text-align: center; font-size: 0.85rem; }
+footer a { color: var(--muted); }
