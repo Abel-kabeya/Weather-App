@@ -2,101 +2,54 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
+    <meta name="description" content="Modern weather app built with vanilla HTML, CSS and JavaScript" />
     <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- We will add Google Fonts in the next step -->
   </head>
   <body>
-    <div class="container">
-      <div class="current-info">
-        <div class="date-container">
-          <div class="time" id="time">12:30 <span id="am-pm">PM</span></div>
-          <div class="date" id="date">Tuesday, 5 April</div>
-
-          <div class="others" id="current-weather-items"></div>
+    <!-- Main app container -->
+    <main class="app">
+      
+      <!-- Top section: time, date, location + current temperature -->
+      <header class="current-weather">
+        <div class="time-date">
+          <div class="time" id="time">--:--</div>
+          <div class="date" id="date">Loading...</div>
         </div>
 
-        <div class="place-container">
-          <div class="time-zone" id="time-zone">Africa/Johannesburg</div>
-          <div id="country" class="country">IN</div>
+        <div class="location">
+          <div class="city" id="city">Locating...</div>
+          <div class="coords" id="coords"></div>
         </div>
-      </div>
-    </div>
-    <div class="future-forecast">
-      <div class="today" id="current-temp">
-        <img
-          src="http://openweathermap.org/img/wn/10d@2x.png"
-          alt="weather icon"
-          class="w-icon"
-        />
-        <div class="other" id="other">
-          <div class="day">Tuesday</div>
-          <div class="temp">Night -24.6&#176; C</div>
-          <div class="temp">Day -35.6&#176; C</div>
-        </div>
-      </div>
 
-      <div class="weather-forecast" id="weather-forecast">
-        <div class="weather-forecast-item">
-          <div class="day">Wednesday</div>
-          <img
-            src="http://openweathermap.org/img/wn/10d@2x.png"
-            alt="weather icon"
-            class="w-icon"
-          />
-          <div class="temp">Night -25.6&#176; C</div>
-          <div class="temp">Day -35.6&#176; C</div>
+        <div class="temperature-block">
+          <img id="weather-icon" alt="" class="weather-icon" hidden />
+          <div class="temp" id="temp">--°</div>
+          <div class="description" id="description">--</div>
         </div>
-        <div class="weather-forecast-item">
-          <div class="day">Thursday</div>
-          <img
-            src="http://openweathermap.org/img/wn/10d@2x.png"
-            alt="weather icon"
-            class="w-icon"
-          />
-          <div class="temp">Night -25.6&#176; C</div>
-          <div class="temp">Day -35.6&#176; C</div>
+      </header>
+
+      <!-- Weather details (humidity, wind, etc.) -->
+      <section class="details" id="details">
+        <!-- Cards will be injected by JavaScript later -->
+      </section>
+
+      <!-- 7-day forecast -->
+      <section class="forecast">
+        <h2 class="section-title">7-Day Forecast</h2>
+        <div class="forecast-container" id="forecast">
+          <!-- Daily cards will be injected by JavaScript -->
         </div>
-        <div class="weather-forecast-item">
-          <div class="day">Friday</div>
-          <img
-            src="http://openweathermap.org/img/wn/10d@2x.png"
-            alt="weather icon"
-            class="w-icon"
-          />
-          <div class="temp">Night -25.6&#176; C</div>
-          <div class="temp">Day -35.6&#176; C</div>
-        </div>
-        <div class="weather-forecast-item">
-          <div class="day">Saturday</div>
-          <img
-            src="http://openweathermap.org/img/wn/10d@2x.png"
-            alt="weather icon"
-            class="w-icon"
-          />
-          <div class="temp">Night -25.6&#176; C</div>
-          <div class="temp">Day -35.6&#176; C</div>
-        </div>
-        <div class="weather-forecast-item">
-          <div class="day">Sunday</div>
-          <img
-            src="http://openweathermap.org/img/wn/10d@2x.png"
-            alt="weather icon"
-            class="w-icon"
-          />
-          <div class="temp">Night -25.6&#176; C</div>
-          <div class="temp">Day -35.6&#176; C</div>
-        </div>
-      </div>
-    </div>
+      </section>
+
+      <footer>
+        <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+      </footer>
+
+    </main>
 
     <script src="script.js"></script>
-    <script
-      src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"
-      integrity="sha512-qTXRIMyZIFb8iQcfjXWCO8+M5Tbc38Qi5WzdPOYZHIlZpzBHG3L3by84BBBOiRGiEb7KKtAOAs5qYdUiZiQNNQ=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    ></script>
   </body>
 </html>
