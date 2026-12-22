@@ -10,7 +10,7 @@
   </head>
   <body>
     <!-- Main app container -->
-    <div class="app">
+    <main class="app">
       
       <!-- Top section: time, date, location + current temperature -->
       <header class="current-weather">
@@ -25,7 +25,7 @@
         </div>
 
         <div class="temperature-block">
-          <img id="weather-icon" src="" alt="Weather icon" class="weather-icon" />
+          <img id="weather-icon" alt="" class="weather-icon" hidden />
           <div class="temp" id="temp">--°</div>
           <div class="description" id="description">--</div>
         </div>
@@ -44,7 +44,11 @@
         </div>
       </section>
 
-    </div>
+      <footer>
+        <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+      </footer>
+
+    </main>
 
     <script src="script.js"></script>
   </body>
