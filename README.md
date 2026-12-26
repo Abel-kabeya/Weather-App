@@ -11,9 +11,9 @@ A static weather app built with HTML, CSS and JavaScript. It shows current condi
 https://d22c7kw6fh68lm.cloudfront.net/
 
 ## Run locally
-    ```bash
-    python3 -m http.server 8000
-    ```
+```bash
+python3 -m http.server 8000
+```
 
 Then open http://localhost:8000.
 
